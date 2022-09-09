@@ -16,6 +16,9 @@ host=xxx port=5432 dbname=xxx user=xxx password=xxx
 
 ### TLS Feature
 ```toml
-to-be written
+[dependencies]
+my-postgres = { tag = "xxx", git = "https://github.com/MyJetTools/my-postgres.git", features = [
+    "with-tls",
+] }
 ```
 
