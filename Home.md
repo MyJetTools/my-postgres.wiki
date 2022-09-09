@@ -29,3 +29,15 @@ my-postgres = { tag = "xxx", git = "https://github.com/MyJetTools/my-postgres.gi
 whether to use TLS or not is detected by **sslmode=require** in the connection string
 
 
+
+### Application name
+
+Please do not include application name in the connection sting, since it's injected during the construction of the MyPostgress structure as a parameter
+
+```rust
+let application_name = "TestApp";
+let my_postgres =
+    my_postgres::MyPostgres::new(conn_string, application_name, my_logger::LOGGER.clone())
+        .await;
+
+```
