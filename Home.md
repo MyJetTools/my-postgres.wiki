@@ -35,9 +35,25 @@ whether to use TLS or not is detected by **sslmode=require** in the connection s
 Please do not include application name in the connection sting, since it's injected during the construction of the MyPostgress structure as a parameter
 
 ```rust
-let application_name = "TestApp";
-let my_postgres =
-    my_postgres::MyPostgres::new(conn_string, application_name, my_logger::LOGGER.clone())
+pub struct MySettings;
+
+#[async_trait::async_trait]
+impl PostgresSettings for MySettings {
+    async fn get_connection_string(&self) -> String {
+        "host=xxx port=5432 dbname=xxx user=xxx password=xxx sslmode=require".to_string()
+    }
+}
+
+
+#[tokio::main]
+async fn main() {
+  let postgres_settings = Arc::new(MySettings);
+
+  let application_name = "TestApp";
+
+  let my_postgres =
+    my_postgres::MyPostgres::new(conn_string, application_name)
         .await;
+}
 
 ```
