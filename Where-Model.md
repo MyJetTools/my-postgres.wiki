@@ -161,3 +161,12 @@ Generates into
 ```SQL
 SQL field FROM {TABLE_NAME} LIMIT {$1} OFFSET {2}
 ```
+
+### NoneWhereModel
+
+If we have to proved Option::None as a Where Parameter to get_rows() case and overcome the lack of type - NoneWhereModel is introduced.
+
+```rust
+
+let result: Result<Vec<MyEntity>,_> = postgres.query_rows("table_name", NoneWhereModel::new()).await?;
+```
