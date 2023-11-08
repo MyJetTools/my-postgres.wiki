@@ -144,14 +144,7 @@ For where Model
 ```rust
 #[derive(WhereDbModel)]
 pub struct GetInputParam {
-    pub asset_id: String,
-
-    #[limit]
-    pub limit: usize,
-
-    #[offset]
-    pub offset: usize,
-
+    pub asset_id: IsNull,
 }
 
 
