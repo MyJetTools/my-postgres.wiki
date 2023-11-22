@@ -228,7 +228,7 @@ which support params
 * as_option - wrap type to option;
 * as_vec - wrap type to vec;
 * ignore_if_none - add #[ignore_if_none]
-* limit - Add Limit field to the output model. Has to be added at ones of the generate_where_model attribute;
+* limit:"field_name"  - Add Limit field with the specified name to the output model. Has to be added at ones of the generate_where_model attribute;
 
 
 Examples:
@@ -241,7 +241,7 @@ pub struct MyTableModel {
     pub trader_id: String,
 
     #[sql_type("timestamp")]
-    #[generate_where_model(name:"ByTraderIdAndDateWhereModel", operator_from: ">", operator_to: "<", limit: true)]
+    #[generate_where_model(name:"ByTraderIdAndDateWhereModel", operator_from: ">", operator_to: "<", limit:"limit_field_name")]
     pub date: DateTimeAsMicroseconds,
 }
 
