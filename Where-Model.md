@@ -61,6 +61,12 @@ Generates into
 WHERE from_amount > $1 AND to_amount < $2 AND status IN ($3, $4, $5, ...)
 ```
 
+If property status is created empty then result is rendered as:
+
+```SQL
+WHERE from_amount > $1 AND to_amount < $2
+```
+
 ### Using the Option of Value
 
 None value makes where statement renderer skipping the value at all;
