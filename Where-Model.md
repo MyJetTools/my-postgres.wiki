@@ -169,3 +169,24 @@ If we have to proved Option::None as a Where Parameter to get_rows() case and ov
 
 let result: Result<Vec<MyEntity>,_> = postgres.query_rows("table_name", NoneWhereModel::new()).await?;
 ```
+
+
+### where_raw_model
+
+Gives Ability to write Where part of the sql request with values of model
+
+```rust
+#[where_raw_model("Content=${field_1} AND Content2=${field_2} AND Content3 in ${field_3}")]
+pub struct WhereRawModel {
+    pub field_1: String,
+    pub field_2: bool,
+    pub field_3: Vec<i32>,
+}
+```
+
+generates where component of SQL such as
+
+```sql
+  Content=$1 AND Content2=true AND Content3 in (1,2,3)
+```
+
