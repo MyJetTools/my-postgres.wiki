@@ -190,3 +190,26 @@ generates where component of SQL such as
   Content=$1 AND Content2=true AND Content3 in (1,2,3)
 ```
 
+### Json Fields inside where model
+Json field is going to generate where condition considering the matching all the fields inside the json model inside the column
+```rust
+#[derive(Serialize, Deserialize, MyPostgresJsonModel)]
+pub struct JsonTestField {
+    pub key: String,
+    pub value: i32,
+}
+
+#[derive(WhereDbModel)]
+pub struct WhereWithJsonField {
+    pub field_before: String,
+    #[db_column_name("my_json_field")]
+    pub json_field: JsonTestField,
+    pub field_after: bool,
+}
+```
+
+Would Generate SQL like
+
+```SQL
+field_before=$1 AND ("my_json_field"->>'key'=$2 AND "my_json_field"->>'value'=5) AND field_after=true
+```
