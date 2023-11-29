@@ -213,3 +213,22 @@ Would Generate SQL like
 ```SQL
 field_before=$1 AND ("my_json_field"->>'key'=$2 AND "my_json_field"->>'value'=5) AND field_after=true
 ```
+
+
+### Dynamic json Fields inside where model
+
+```rust
+#[derive(WhereDbModel)]
+pub struct WhereWithDynamicJsonValues {
+    pub value_before: i32,
+    #[db_column_name("my_dynamic_json")]
+    pub dynamic_json: BTreeMap<String, String>,
+    pub value_after: bool,
+}
+```
+
+would generate code like
+
+```SQL
+value_before=1 AND (\"my_dynamic_json\"->>'json_field'=$1 AND \"my_dynamic_json\"->>'json_field2'=$2) AND value_after=true
+```
