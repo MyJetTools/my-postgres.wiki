@@ -3,6 +3,8 @@
 Macros uses the tokio_postgres cargo package to generate requests;
 For Date time - DateTimeAsMicroseconds is used
 
+All the attrubutes models are here: https://github.com/MyJetTools/my-postgres/tree/main/my-postgres-macros/src/attributes
+
 
 All the use cases are going to be presented by simple Client KeyValue use cases.
 
