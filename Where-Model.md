@@ -232,3 +232,19 @@ would generate code like
 ```SQL
 value_before=1 AND (\"my_dynamic_json\"->>'json_field'=$1 AND \"my_dynamic_json\"->>'json_field2'=$2) AND value_after=true
 ```
+
+### #[inside_json] attribute.
+
+```rust
+#[derive(Debug, WhereDbModel)]
+pub struct WhereJsonField {
+    #[inside_json("db_column_name.sub_field")]
+    pub json_prop: String,
+}
+```
+
+Generates SQL
+
+```
+"db_column_name"->>'sub_field'->>'json_prop'=$1
+```
