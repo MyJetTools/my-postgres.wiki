@@ -248,3 +248,15 @@ Generates SQL
 ```
 "db_column_name"->>'sub_field'->>'json_prop'=$1
 ```
+
+
+### $[where_raw_model]
+
+
+```rust
+#[where_raw_model("field_1_column = ${field_1_val} OR field_2_column = ${field_2_val}")]
+pub struct WhereRaw {
+    pub field_1_val: String,
+    pub field_2_val: String,
+}
+```
