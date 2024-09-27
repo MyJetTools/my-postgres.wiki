@@ -263,7 +263,7 @@ pub struct WhereRaw {
 
 
 
-StaticLineWhereModel
+### StaticLineWhereModel
 
 If there is a case there need to have a static where line at where part of the SQL request
 
