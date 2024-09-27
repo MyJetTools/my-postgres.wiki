@@ -260,3 +260,19 @@ pub struct WhereRaw {
     pub field_2_val: String,
 }
 ```
+
+
+
+StaticLineWhereModel
+
+If there is a case there need to have a static where line at where part of the SQL request
+
+
+```rust
+  let where_model = StaticLineWhereModel::new("NOT starts_with(table_name, '_')");
+        self.postgres
+            //.with_retries(3, Duration::from_secs(3))
+            .query_rows("information_schema.tables", Some(&where_model))
+            .await
+
+```
