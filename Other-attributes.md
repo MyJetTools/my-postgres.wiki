@@ -53,21 +53,6 @@ pub struct MyDto {
 }
 ```
 
-### #[order_by] and #[order_by_desc]
-
-Fields that are marked by these attributes - are used to render Order by part of SQL statement.
-
-
-
-```RUST
-#[derive(SelectDbEntity)]
-pub struct MyDto {
-
- #[order_by]
- pub dt_from: String,
-
-}
-```
 
 ### #[sql]
 
